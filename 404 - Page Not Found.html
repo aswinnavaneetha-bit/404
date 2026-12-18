@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>404 - Page Not Found</title>
+<meta name="claude:search" content="A 404 error page with a large glitching 404, a floating lost astronaut, and a starfield that reacts to the mouse, shooting stars, orbiting rings and drifting planets. It has Go Back Home and Go Back buttons and a small search box. Dark theme with neon purple and blue glow. Also called a page not found or error page. The name Abishiek is shown in the top-left corner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#07061a; --bg2:#120a3a; --text:#eceaff; --muted:#a49fd0;
+  --purple:#a855f7; --blue:#38bdf8; --line:#2d2760;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:radial-gradient(ellipse at 50% 20%,var(--bg2),var(--bg) 70%) var(--bg);
+  color:var(--text); font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  overflow-x:hidden;
+}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{
+  position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:32px 20px;gap:6px;
+}
+.astro{width:clamp(110px,22vw,170px);animation:float 6s ease-in-out infinite;margin-bottom:-6px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(6deg)}}
+
+h1.code{
+  margin:0;font-size:clamp(96px,26vw,230px);line-height:1;font-weight:800;letter-spacing:.02em;
+  background:linear-gradient(90deg,var(--purple),var(--blue));-webkit-background-clip:text;background-clip:text;
+  color:transparent;position:relative;cursor:pointer;user-select:none;
+  filter:drop-shadow(0 0 22px rgba(168,85,247,.55));
+  transition:transform .2s;
+}
+h1.code:hover{transform:scale(1.03)}
+h1.code::before,h1.code::after{
+  content:attr(data-t);position:absolute;inset:0;background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:.8;
+}
+h1.code::before{animation:glitchA 3.2s infinite steps(1);}
+h1.code::after{animation:glitchB 3.2s infinite steps(1);}
+@keyframes glitchA{0%,90%,100%{transform:none;clip-path:inset(0 0 100% 0)}91%{transform:translate(-6px,0);clip-path:inset(10% 0 60% 0)}94%{transform:translate(5px,0);clip-path:inset(55% 0 20% 0)}97%{transform:translate(-3px,0);clip-path:inset(30% 0 45% 0)}}
+@keyframes glitchB{0%,90%,100%{transform:none;clip-path:inset(0 0 100% 0)}92%{transform:translate(6px,0);clip-path:inset(60% 0 10% 0)}95%{transform:translate(-5px,0);clip-path:inset(15% 0 70% 0)}98%{transform:translate(3px,0);clip-path:inset(45% 0 30% 0)}}
+h1.code.pop{animation:shift 4s ease-in-out infinite alternate,pop .7s}
+@keyframes pop{0%{transform:scale(1)}30%{transform:scale(1.18) rotate(-3deg)}60%{transform:scale(.95) rotate(2deg)}100%{transform:scale(1)}}
+
+h2{margin:6px 0 0;font-size:clamp(24px,5vw,36px)}
+p.msg{margin:0;max-width:44ch;color:var(--muted);font-size:clamp(15px,2.6vw,18px);line-height:1.6}
+
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0 8px}
+.btn{
+  font:inherit;font-weight:600;padding:13px 26px;border-radius:999px;cursor:pointer;text-decoration:none;
+  border:1.5px solid transparent;transition:transform .15s,box-shadow .2s,background .2s;display:inline-block;
+}
+.btn.primary{color:#fff;background:linear-gradient(90deg,var(--purple),var(--blue));box-shadow:0 0 0 rgba(168,85,247,0)}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(139,92,246,.55)}
+.btn.ghost{color:var(--text);background:transparent;border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--blue);background:rgba(56,189,248,.08);transform:translateY(-3px)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.search{width:min(420px,100%);margin-top:14px}
+.search label{display:block;color:var(--muted);font-size:14px;margin-bottom:8px}
+.field{display:flex;gap:8px}
+.field input{
+  flex:1;min-width:0;font:inherit;color:var(--text);background:rgba(18,10,58,.7);
+  border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;
+}
+.field button{font:inherit;font-weight:600;color:#fff;background:var(--purple);border:0;border-radius:12px;padding:0 18px;cursor:pointer}
+.field button:hover{background:#9333ea}
+#results{list-style:none;padding:0;margin:12px 0 0;text-align:left;font-size:15px}
+#results li{margin:6px 0}
+#results a{color:var(--blue)}
+#results .none{color:var(--muted)}
+
+.brand{
+  position:fixed;top:0;left:0;z-index:2;padding:calc(18px + env(safe-area-inset-top,0px)) 22px 0;
+  font-weight:800;font-size:clamp(20px,4vw,26px);letter-spacing:.03em;text-decoration:none;color:var(--text);
+}
+.brand span{background:linear-gradient(90deg,var(--purple),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+/* More motion */
+.astro{overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 0;animation:flame .22s ease-in-out infinite alternate}
+@keyframes flame{from{transform:scaleY(.55)}to{transform:scaleY(1.35)}}
+h1.code{background:linear-gradient(90deg,var(--purple),var(--blue),var(--purple)) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;animation:shift 4s ease-in-out infinite alternate}
+@keyframes shift{to{background-position:100% 0}}
+
+.halo{position:absolute;left:50%;top:50%;width:min(80vw,620px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(168,85,247,.35),rgba(56,189,248,.12) 45%,transparent 70%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(1.2);opacity:.65}}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px dashed rgba(168,85,247,.45);pointer-events:none;z-index:-1;aspect-ratio:1}
+.r1{width:min(88vw,540px);animation:spin 30s linear infinite}
+.r2{width:min(68vw,390px);border-color:rgba(56,189,248,.45);animation:spin 20s linear infinite reverse}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.planet{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;opacity:.9}
+.p1{width:70px;height:70px;left:8%;top:16%;background:radial-gradient(circle at 30% 30%,#c4b5fd,#7c3aed 60%,#2e1065);animation:drift 9s ease-in-out infinite}
+.p2{width:46px;height:46px;right:10%;top:28%;background:radial-gradient(circle at 30% 30%,#bae6fd,#0ea5e9 60%,#082f49);animation:drift 7s ease-in-out infinite reverse}
+.p3{width:100px;height:100px;right:7%;bottom:9%;background:radial-gradient(circle at 30% 30%,#f0abfc,#a855f7 55%,#3b0764);animation:drift 11s ease-in-out infinite}
+.p3::after{content:"";position:absolute;left:-32%;right:-32%;top:40%;height:20%;border:2px solid rgba(240,171,252,.65);border-radius:50%;transform:rotate(-18deg)}
+@keyframes drift{0%,100%{transform:translate(0,0)}25%{transform:translate(14px,-22px)}50%{transform:translate(-10px,-34px)}75%{transform:translate(-18px,-10px)}}
+.shoot{position:fixed;width:140px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);opacity:0;pointer-events:none;z-index:0;animation:shoot 5s linear infinite}
+.s1{top:8%;left:75%}
+.s2{top:22%;left:98%;animation-delay:1.8s}
+.s3{top:4%;left:45%;animation-delay:3.2s}
+.s4{top:35%;left:88%;animation-delay:4.1s}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(145deg)}4%{opacity:1}22%{opacity:0;transform:translate(-460px,320px) rotate(145deg)}100%{opacity:0;transform:translate(-460px,320px) rotate(145deg)}}
+main h2{animation:rise .8s .15s both}
+main p.msg{animation:rise .8s .3s both}
+.actions{animation:rise .8s .45s both}
+.search{animation:rise .8s .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.btn.primary{position:relative;overflow:hidden}
+.btn.primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:140%}}
+
+@media (prefers-reduced-motion:reduce){
+  .astro,h1.code,h1.code::before,h1.code::after,h1.code.pop,.halo,.ring,.planet,.shoot,.flame,main h2,main p.msg,.actions,.search,.btn.primary::after{animation:none!important}
+  .btn,h1.code{transition:none}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<a class="brand" href="/" aria-label="Abishiek home"><span>Abishiek</span></a>
+<main>
+  <!-- Animated background decorations -->
+  <div class="halo" aria-hidden="true"></div>
+  <div class="ring r1" aria-hidden="true"></div>
+  <div class="ring r2" aria-hidden="true"></div>
+  <div class="planet p1" aria-hidden="true"></div>
+  <div class="planet p2" aria-hidden="true"></div>
+  <div class="planet p3" aria-hidden="true"></div>
+  <div class="shoot s1" aria-hidden="true"></div>
+  <div class="shoot s2" aria-hidden="true"></div>
+  <div class="shoot s3" aria-hidden="true"></div>
+  <div class="shoot s4" aria-hidden="true"></div>
+
+  <!-- Lost astronaut (pure SVG) -->
+  <svg class="astro" viewBox="0 0 120 140" role="img" aria-label="A lost astronaut floating in space">
+    <defs>
+      <linearGradient id="vis" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    </defs>
+    <rect x="20" y="62" width="14" height="40" rx="7" fill="#c9c4f2"/>
+    <rect x="86" y="62" width="14" height="40" rx="7" fill="#c9c4f2"/>
+    <rect x="30" y="52" width="60" height="64" rx="22" fill="#f1efff"/>
+    <rect x="46" y="78" width="28" height="20" rx="5" fill="#d9d5fb"/>
+    <circle cx="54" cy="88" r="3.5" fill="#a855f7"/><circle cx="66" cy="88" r="3.5" fill="#38bdf8"/>
+    <rect x="38" y="108" width="16" height="22" rx="8" fill="#f1efff"/>
+    <rect x="66" y="108" width="16" height="22" rx="8" fill="#f1efff"/>
+    <ellipse class="flame" cx="46" cy="132" rx="4.5" ry="7" fill="#f59e0b"/>
+    <ellipse class="flame" cx="74" cy="132" rx="4.5" ry="7" fill="#f59e0b"/>
+    <circle cx="60" cy="36" r="30" fill="#f1efff"/>
+    <rect x="38" y="22" width="44" height="30" rx="14" fill="url(#vis)"/>
+    <path d="M46 30q6-6 14-4" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+    <path d="M60 6V-2" stroke="#c9c4f2" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="60" cy="-3" r="3" fill="#a855f7"/>
+  </svg>
+
+  <h1 class="code" id="code" data-t="404" title="Click me">404</h1>
+  <h2>Oops! Page not found</h2>
+  <p class="msg">The page you're looking for doesn't exist or has been moved.</p>
+
+  <div class="actions">
+    <a class="btn primary" href="/">Go Back Home</a>
+    <button class="btn ghost" type="button" id="back">Go Back</button>
+  </div>
+
+  <div class="search">
+    <form id="sf" role="search" onsubmit="return false">
+      <label for="q">Try searching for something else</label>
+      <div class="field">
+        <input id="q" type="search" placeholder="Type a page name" autocomplete="off">
+        <button type="submit">Search</button>
+      </div>
+    </form>
+    <ul id="results" aria-live="polite"></ul>
+  </div>
+</main>
+
+<script>
+/* Go Back: previous page, or home if there is no history */
+document.getElementById('back').addEventListener('click', function(){
+  if (history.length > 1) history.back(); else location.href = '/';
+});
+
+/* Easter egg: click the 404 to change its colour and play a small pop */
+var code = document.getElementById('code'), hue = 0;
+code.addEventListener('click', function(){
+  hue = (hue + 70) % 360;
+  code.style.filter = 'hue-rotate(' + hue + 'deg) drop-shadow(0 0 22px rgba(168,85,247,.55))';
+  code.classList.remove('pop'); void code.offsetWidth; code.classList.add('pop');
+});
+
+/* Search: filters a small list of common pages */
+var pages = [
+  ['Home','/'],['About','/about'],['Contact','/contact'],['Blog','/blog'],['Help centre','/help'],['Pricing','/pricing']
+];
+var res = document.getElementById('results');
+document.getElementById('sf').addEventListener('submit', function(){
+  var q = document.getElementById('q').value.trim().toLowerCase();
+  res.innerHTML = '';
+  var hits = pages.filter(function(p){ return !q || p[0].toLowerCase().indexOf(q) > -1; });
+  if (!hits.length){
+    var n = document.createElement('li'); n.className = 'none';
+    n.textContent = 'No pages match "' + q + '". Check the spelling or go home.';
+    res.appendChild(n); return;
+  }
+  hits.forEach(function(p){
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = p[1]; a.textContent = p[0]; li.appendChild(a); res.appendChild(li);
+  });
+});
+
+/* Starfield that drifts and reacts to the mouse / touch */
+var cv = document.getElementById('stars'), cx = cv.getContext('2d');
+var W, H, stars = [], mx = 0, my = 0, tx = 0, ty = 0;
+var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  var n = Math.min(160, Math.floor(W * H / 9000));
+  stars = [];
+  for (var i = 0; i < n; i++) stars.push({x:Math.random()*W, y:Math.random()*H, z:Math.random()*.9+.1, r:Math.random()*1.6+.4, t:Math.random()*6});
+}
+function move(x, y){ tx = (x / W - .5) * 2; ty = (y / H - .5) * 2; }
+addEventListener('mousemove', function(e){ move(e.clientX, e.clientY); });
+addEventListener('touchmove', function(e){ move(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
+addEventListener('resize', resize);
+/* Click or tap anywhere for a burst of sparks */
+var sparks = [];
+addEventListener('pointerdown', function(e){
+  if (still) return;
+  for (var i = 0; i < 18; i++){
+    var a = Math.random() * 6.283, v = 1 + Math.random() * 3.2;
+    sparks.push({x:e.clientX, y:e.clientY, vx:Math.cos(a)*v, vy:Math.sin(a)*v, l:1});
+  }
+});
+function frame(){
+  mx += (tx - mx) * .06; my += (ty - my) * .06;
+  cx.clearRect(0, 0, W, H);
+  for (var i = 0; i < stars.length; i++){
+    var s = stars[i];
+    if (!still){ s.y += .12 * s.z; s.t += .03; if (s.y > H) { s.y = 0; s.x = Math.random() * W; } }
+    var x = (s.x - mx * 40 * s.z + W) % W, y = s.y - my * 40 * s.z;
+    var a = .45 + .45 * Math.sin(s.t);
+    cx.beginPath(); cx.arc(x, y, s.r * s.z + .3, 0, 6.283);
+    cx.fillStyle = (i % 3 ? 'rgba(186,170,255,' : 'rgba(125,211,252,') + a + ')';
+    cx.fill();
+  }
+  for (var k = sparks.length - 1; k >= 0; k--){
+    var p = sparks[k]; p.x += p.vx; p.y += p.vy; p.vy += .05; p.l -= .02;
+    if (p.l <= 0){ sparks.splice(k, 1); continue; }
+    cx.beginPath(); cx.arc(p.x, p.y, 2.4 * p.l, 0, 6.283);
+    cx.fillStyle = 'rgba(216,180,254,' + p.l + ')'; cx.fill();
+  }
+  if (!still) requestAnimationFrame(frame);
+}
+resize(); frame();
+</script>
+</body>
+</html>
